@@ -6,18 +6,19 @@ Writes the single-word entry to /output/entry.txt.
 
 import os
 
-# The entry word, built from its two halves: where the human sits,
-# and what the human does all day. One word, one whole management style.
-FIRST_HALF = "Desk"
-SECOND_HALF = "hoverer"
+# The entry word: the human who never stops pinging.
+# A ping for every task, a ping for every update, a ping to ask
+# whether you saw the last ping. One word, one whole management style.
+WORD = "Pinger"
 
 
 def build_entry() -> str:
-    word = FIRST_HALF + SECOND_HALF
+    word = WORD.strip()
     # Gate: one word, 1-30 UTF-8 characters, letters only.
     assert word.isalpha(), "entry must be letters only"
     assert 1 <= len(word.encode("utf-8")) <= 30, "entry must be 1-30 UTF-8 characters"
     assert len(word.split()) == 1, "entry must be a single word"
+    assert not any(ch.isspace() for ch in word), "entry must contain no whitespace"
     return word
 
 
